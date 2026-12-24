@@ -22,14 +22,14 @@
 - Sample digit representations and confusion matrices for each trained model.
 
 ### 🔍 3. Ensemble & Tree Models
-- **Decision Tree**: explores tree-depth effects on accuracy and applies pruning to prevent overfitting.
+- **Decision Tree**: explores tree-depth effects on accuracy and compares training and test accuracy to show overfitting.
 - **Bagging**: compares hard vs. soft voting (with SVM and Decision Tree estimators).
 - **Random Forest**: sweeps 5 values of `n_estimators` and plots accuracy vs. estimator count.
 - **Boosting**: GradientBoosting with grid-searched hyperparameters plus an XGBoost comparison.
 
 ### 📊 4. PCA & Feature Selection
 - Standardizes features, selects the top features with `SelectKBest`, and applies PCA for dimensionality reduction.
-- Retrains all models on the reduced space, boosting classification accuracy.
+- Retrains models on the reduced space, which lowers accuracy on this dataset.
 
 ---
 
@@ -39,7 +39,7 @@
 graph TD
     A[Pendigit CSVs train/test] --> B[Pandas Load & Inspection]
     B --> C[EDA & Visualization]
-    C --> D[Train/Test Split]
+    C --> D[Separate Train and Test Files]
     D --> E[Decision Tree & Pruning]
     D --> F[Bagging Hard/Soft Voting]
     D --> G[Random Forest Estimator Sweep]
@@ -93,9 +93,31 @@ jupyter notebook Pendigit_Analysis_and_Visualization.ipynb
 
 ---
 
+## 📏 Results
+
+Trained on 7,494 digits and scored on the 3,498 digits of the separate UCI test file, which come from other writers.
+
+| Model | Test accuracy |
+|---|---|
+| **Bagging with SVM** | **98.20%** |
+| XGBoost | 96.66% |
+| Bagged random forest | 96.3% |
+| GradientBoosting | 96.23% |
+| Soft voting | 96.03% |
+| Hard voting | 91.94% |
+| SVC after feature selection and PCA | 91.77% |
+| Decision tree, no depth limit | 91.77% |
+| Random forest after feature selection and PCA | 91.17% |
+| Bagging with decision trees | 89.14% |
+| Decision tree, depth 7 | 87.48% |
+
+An earlier version loaded the training file as the test file too, so it reported scores up to 100%.
+
+---
+
 ## 🧪 Testing & Verification
 
-No automated test suite is included. Verify the analysis by re-running the notebook cells end-to-end and confirming each model reports accuracy and a confusion matrix, with the expected findings: pruning improves Decision Trees, soft voting outperforms hard voting, Boosting beats Bagging in accuracy (with overfitting risk), and Random Forest reaches 100% accuracy (a possible overfitting signal).
+No automated test suite is included. Verify the analysis by re-running the notebook cells end-to-end with `pendigits-tra.csv` and `pendigits-tes.csv` in the same folder, and compare the scores with the table above.
 
 ---
 
